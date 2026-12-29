@@ -134,7 +134,7 @@ Agent 此时先给出各阶段所需技能、替代关系和建议组合，不�
 
 ## 安装与分发
 
-**方式一：下载技能包。** 从 [dist/](dist/) 获取 `skill-selector-v0.1.2.zip`，解压后把顶层 `skill-selector` 文件夹放入宿主支持的技能目录。
+**方式一：下载技能包。** 从 [dist/](dist/) 获取 `skill-selector-v0.1.3.zip`，解压后把顶层 `skill-selector` 文件夹放入宿主支持的技能目录。
 
 **方式二：从 GitHub 安装到 Codex 用户目录。** 使用尚不存在的目标目录：
 
@@ -161,8 +161,8 @@ Codex 官方目录与调用机制见 [Build skills](https://learn.chatgpt.com/do
 开发者可以生成 ZIP，或安装到一个新的目录。已有目录中内容不同时，打包脚本会拒绝覆盖；更新前请自行检查差异。
 
 ```text
-python scripts/package.py --output dist/skill-selector-v0.1.2.zip
-python scripts/package.py --output dist/skill-selector-v0.1.2.zip --install /path/to/new/skills/skill-selector
+python scripts/package.py --output dist/skill-selector-v0.1.3.zip
+python scripts/package.py --output dist/skill-selector-v0.1.3.zip --install /path/to/new/skills/skill-selector
 ```
 
 此技能在被调用时运行，不会强制接管所有请求。没有自动更改用户的全局规则、插件配置或其他技能。

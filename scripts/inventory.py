@@ -40,7 +40,7 @@ def read_header(path: Path) -> list[str]:
             if not line:
                 break
             size += len(line)
-            if line.strip() in {"---", "..."}:
+            if line.rstrip() in {"---", "..."}:
                 return lines
             lines.append(line.rstrip("\r\n"))
     raise ValueError("unclosed or oversized frontmatter")
@@ -170,14 +170,21 @@ def tokenize(text: str) -> set[str]:
 
 def retrieve(skills: list[dict], query: str, top: int) -> list[dict]:
     query_terms = tokenize(query)
-    documents = [tokenize(skill["name"] + " " + skill["description"]) for skill in skills]
+    # Only expand the single CJK characters actually requested. Normal
+    # multi-character queries retain their bigram weights and ordering.
+    singles = {t for t in query_terms if re.fullmatch(r"[\u3400-\u9fff]", t)}
+
+    def terms_for(text: str) -> set[str]:
+        return tokenize(text) | {char for char in singles if char in text}
+
+    documents = [terms_for(skill["name"] + " " + skill["description"]) for skill in skills]
     frequency = {term: sum(term in document for document in documents) for term in query_terms}
     ranked = []
     for skill, document in zip(skills, documents):
         overlap = query_terms & document
         if not overlap:
             continue
-        names = tokenize(skill["name"])
+        names = terms_for(skill["name"])
         score = sum((2 if term in names else 1) * (1 + math.log((len(skills) + 1) / (frequency[term] + 1))) for term in overlap)
         ranked.append({**skill, "lexical_score": round(score, 4)})
     return sorted(ranked, key=lambda item: (-item["lexical_score"], item["name"].casefold(), item["path"]))[:top]
