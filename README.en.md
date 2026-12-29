@@ -88,7 +88,7 @@ See [case data and regeneration instructions](examples/README.md). The number of
 
 ## Install
 
-Download `skill-selector-v0.1.2.zip` from [dist/](dist/), extract its top-level `skill-selector` folder, and place it in a supported skill directory.
+Download `skill-selector-v0.1.3.zip` from [dist/](dist/), extract its top-level `skill-selector` folder, and place it in a supported skill directory.
 
 For a fresh Codex user installation:
 
@@ -124,7 +124,7 @@ Python 3.11+ is needed only for the optional inventory helper. The instruction w
 
 ```bash
 python -m unittest discover -s tests -v
-python scripts/package.py --output dist/skill-selector-v0.1.2.zip
+python scripts/package.py --output dist/skill-selector-v0.1.3.zip
 ```
 
 Tests cover metadata formats, Unicode, Chinese retrieval, same-name skills from different sources, disabled Codex entries, project boundaries, scan limits, and read-only behavior. Symbolic-link tests may be skipped on systems without creation privileges. Script tests do not prove the agent's recommendation quality or a completed multi-turn task.

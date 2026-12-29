@@ -51,6 +51,20 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(module.metadata(literal)["description"], "First line.\nSecond line.")
         self.assertEqual(module.metadata(continued)["description"], "Review papers using evidence.")
 
+    def test_indented_delimiters_are_literal_text(self):
+        for mark in ("---", "..."):
+            with self.subTest(mark=mark):
+                path = self.skill("demo", "demo", f"|-\n  first\n  {mark}\n  last")
+                self.assertEqual(module.metadata(path)["description"], f"first\n{mark}\nlast")
+
+    def test_single_character_queries_do_not_change_bigram_retrieval(self):
+        self.skill("chart", "chart", "数据图表")
+        self.skill("image", "图像工具", "绘画")
+        self.skill("notes", "notes", "记录文字")
+        hits = self.cli("--query", "图")["skills"]
+        self.assertEqual([s["name"] for s in hits], ["图像工具", "chart"])
+        self.assertEqual([s["name"] for s in self.cli("--query", "图表")["skills"]], ["chart"])
+
     def test_unicode_bom_crlf_quotes_and_comments(self):
         path = self.root / "SKILL.md"
         path.write_bytes(b"\xef\xbb\xbf" + "---\r\nname: '文档助手' # comment\r\ndescription: \"检查 Word 与 PDF\"\r\n---\r\n正文\r\n".encode("utf-8"))
